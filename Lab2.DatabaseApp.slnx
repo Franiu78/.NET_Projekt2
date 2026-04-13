@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Lab2.Backend/Lab2.Backend.csproj" />
+    <Project Path="src/Lab2.Core/Lab2.Core.csproj" />
+    <Project Path="src/Gui/Gui.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Gui.MainPage"
+             BackgroundColor="#141414">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Border Stroke="#2A2A2A" StrokeThickness="1" StrokeShape="RoundRectangle 16" BackgroundColor="#1B1B1B" Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="1. Pobieranie i zapis" FontAttributes="Bold" FontSize="18" TextColor="White" />
+                    <Entry x:Name="CityEntry" Placeholder="Podaj miasto, np. Wrocław" TextColor="White" PlaceholderColor="#999999" />
+                    <HorizontalStackLayout Spacing="12">
+                        <Button Text="Pobierz i zapisz" Clicked="OnFetchAndSaveClicked" HorizontalOptions="FillAndExpand" />
+                        <Button Text="Odśwież historię" Clicked="OnRefreshClicked" HorizontalOptions="FillAndExpand" />
+                    </HorizontalStackLayout>
+                    <Label x:Name="StatusLabel" Text="Gotowy." TextColor="#C9C9C9" FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Stroke="#2A2A2A" StrokeThickness="1" StrokeShape="RoundRectangle 16" BackgroundColor="#1B1B1B" Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="2. Aktualny wynik" FontAttributes="Bold" FontSize="18" TextColor="White" />
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+                        <Label Text="Miasto:" TextColor="#C9C9C9" />
+                        <Label x:Name="CurrentCityLabel" Grid.Column="1" Text="-" TextColor="White" />
+
+                        <Label Text="Kraj:" Grid.Row="1" TextColor="#C9C9C9" />
+                        <Label x:Name="CurrentCountryLabel" Grid.Column="1" Grid.Row="1" Text="-" TextColor="White" />
+
+                        <Label Text="Temperatura:" Grid.Row="2" TextColor="#C9C9C9" />
+                        <Label x:Name="CurrentTemperatureLabel" Grid.Column="1" Grid.Row="2" Text="-" TextColor="White" />
+
+                        <Label Text="Pogoda:" Grid.Row="3" TextColor="#C9C9C9" />
+                        <Label x:Name="CurrentWeatherLabel" Grid.Column="1" Grid.Row="3" Text="-" TextColor="White" />
+
+                        <Label Text="Lon / Lat:" Grid.Row="4" TextColor="#C9C9C9" />
+                        <Label x:Name="CurrentCoordinatesLabel" Grid.Column="1" Grid.Row="4" Text="-" TextColor="White" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Stroke="#2A2A2A" StrokeThickness="1" StrokeShape="RoundRectangle 16" BackgroundColor="#1B1B1B" Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="3. Miasta w bazie" FontAttributes="Bold" FontSize="18" TextColor="White" />
+                    <CollectionView x:Name="CitiesCollectionView" SelectionMode="None">
+                        <CollectionView.EmptyView>
+                            <Label Text="Brak zapisanych miast." TextColor="#C9C9C9" />
+                        </CollectionView.EmptyView>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Stroke="#333333" StrokeThickness="1" StrokeShape="RoundRectangle 12" BackgroundColor="#222222" Padding="12" Margin="0,0,0,10">
+                                    <VerticalStackLayout Spacing="4">
+                                        <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16" TextColor="White" />
+                                        <Label Text="{Binding Country, StringFormat='Kraj: {0}'}" TextColor="#D0D0D0" />
+                                        <Label Text="{Binding Lon, StringFormat='Lon: {0:F4}'}" TextColor="#D0D0D0" />
+                                        <Label Text="{Binding Lat, StringFormat='Lat: {0:F4}'}" TextColor="#D0D0D0" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Stroke="#2A2A2A" StrokeThickness="1" StrokeShape="RoundRectangle 16" BackgroundColor="#1B1B1B" Padding="16">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="4. Zapisane wyszukiwania" FontAttributes="Bold" FontSize="18" TextColor="White" />
+                    <HorizontalStackLayout Spacing="12">
+                        <Entry x:Name="FilterEntry" Placeholder="Filtruj po mieście" TextColor="White" PlaceholderColor="#999999" HorizontalOptions="FillAndExpand" />
+                        <Button Text="Filtruj" Clicked="OnFilterClicked" />
+                        <Button Text="Wyczyść" Clicked="OnClearFilterClicked" />
+                    </HorizontalStackLayout>
+                    <CollectionView x:Name="SearchesCollectionView" SelectionMode="None">
+                        <CollectionView.EmptyView>
+                            <Label Text="Brak zapisanych wyszukiwań." TextColor="#C9C9C9" />
+                        </CollectionView.EmptyView>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Stroke="#333333" StrokeThickness="1" StrokeShape="RoundRectangle 12" BackgroundColor="#222222" Padding="12" Margin="0,0,0,10">
+                                    <VerticalStackLayout Spacing="4">
+                                        <Label Text="{Binding City.Name, StringFormat='Miasto: {0}'}" FontAttributes="Bold" FontSize="16" TextColor="White" />
+                                        <Label Text="{Binding City.Country, StringFormat='Kraj: {0}'}" TextColor="#D0D0D0" />
+                                        <Label Text="{Binding Temperature, StringFormat='Temperatura: {0:F1} C'}" TextColor="#D0D0D0" />
+                                        <Label Text="{Binding WeatherDescription, StringFormat='Pogoda: {0}'}" TextColor="#D0D0D0" />
+                                        <Label Text="{Binding MeasuredAtUtc, StringFormat='Data: {0:u}'}" TextColor="#A8A8A8" FontSize="12" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
